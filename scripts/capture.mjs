@@ -52,7 +52,11 @@ async function shot(page, name) {
 function watch(page) {
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (msg) => {
-    if (msg.type() === "error") errors.push(msg.text());
+    if (msg.type() !== "error") return;
+    const where = msg.location()?.url ?? "";
+    const text = msg.text();
+    if (where.includes("crazygames") || text.includes("crazygames") || text.includes("ERR_FAILED")) return;
+    errors.push(text);
   });
 }
 

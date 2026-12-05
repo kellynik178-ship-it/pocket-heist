@@ -343,12 +343,14 @@ async function boot(): Promise<void> {
       label: `Lucky coupon · ${COUPON_COST} coins · owned ${sim.coupons}`,
       aria: `Buy a lucky coupon for ${COUPON_COST} coins. It doubles the next haul without an ad.`,
       disabled: sim.coins < COUPON_COST,
+      wide: true,
     });
-    buttons.push({ id: "close-shop", label: "Back to the den", aria: "Close the upgrade shop" });
+    buttons.push({ id: "close-shop", label: "Back to the den", aria: "Close the upgrade shop", wide: true });
     hud.showPanel(
       "Den upgrades",
       `Coins ${sim.coins}. Best haul ${sim.best}. A lucky coupon doubles the next bank, the same bonus as the ad.`,
       buttons,
+      2,
     );
   }
 
