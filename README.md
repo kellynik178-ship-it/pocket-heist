@@ -21,7 +21,7 @@ npm run preview
 
 `npm run build` typechecks, then writes a static site to `dist/` with relative asset paths. Zip the **contents** of `dist/` (so `index.html` is at the archive root) for CrazyGames. Do not open `index.html` from `file://`; ES modules need a server.
 
-On a machine without Node, any static host can serve `dist/` as-is. GitHub Actions (`.github/workflows/build.yml`) runs the tests, rebuilds `dist/`, and uploads it as an artifact.
+On a machine without Node, any static host can serve `dist/` as-is. GitHub Actions (`.github/workflows/build.yml`) runs the tests, rebuilds `dist/`, and deploys that folder to GitHub Pages on each push to `main`. The Vite `base` is `./`, so the page loads from a project-site subpath.
 
 ## Controls
 
