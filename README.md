@@ -55,7 +55,7 @@ The page loads `https://sdk.crazygames.com/crazygames-sdk-v3.js` and calls `Craz
 - `gameplayStart` / `gameplayStop` wrap real play: start, resume, and the revive after a slip. They stop for pause, the upgrade shop, the double-haul choice, and ads.
 - `game.settings.muteAudio` forces silence and wins over the in-game sound button. Listeners follow later changes. `?muteAudio=true` mutes even when the SDK is absent.
 - Progress uses `SDK.data` when that environment is active. If `data` throws, or the SDK is disabled, progress falls back to `localStorage`.
-- Midgame ads run only on a break: after a bust, after a bank that is not already offering a reward, or when the upgrade board is opened once a haul has been banked. Never while sneaking.
+- Midgame ads run only on a break: after a bust, or after a bank that is not already offering a reward. Opening the upgrade shop, pause, mute, or any other menu never requests a midgame ad. Never while sneaking.
 - Rewarded ads are optional, shown with a video icon, and can be skipped. If `adError` fires, the haul stays single and play continues. Audio mutes only inside `adStarted`, and unmutes on finish or error. Input is ignored while an ad is loading or playing.
 - If the SDK never answers, the game resumes (about six seconds while an ad is still loading, longer only after one has started) so a blocked script cannot freeze the heist.
 

@@ -1,3 +1,4 @@
+import { shouldRequestMidgameAd, shouldRequestRewardedAd, type GameplayMoment } from "./ads";
 import { AudioBus } from "./audio";
 import { Input } from "./input";
 import { Juice } from "./juice";
@@ -289,7 +290,7 @@ async function boot(): Promise<void> {
       { id: "skip", label: "Skip", aria: "Skip and keep this haul", disabled: true },
       { id: "pay", label: `Pay ${cost} coins`, aria: `Pay ${cost} coins to double this haul`, wide: true, disabled: true },
     ], 2);
-    const result = await runAd("rewarded");
+    const result = shouldRequestRewardedAd("offer-watch") ? await runAd("rewarded") : "error";
     hud.hidePanel();
     if (result === "finished") {
       sim.coins += haul;
@@ -306,22 +307,24 @@ async function boot(): Promise<void> {
     setPlaying(true);
   }
 
-  async function breakThenPlay(): Promise<void> {
+  async function requestMidgame(moment: GameplayMoment): Promise<void> {
+    if (!shouldRequestMidgameAd(moment)) return;
     await runAd("midgame");
+  }
+
+  async function breakThenPlay(): Promise<void> {
+    await requestMidgame("bank");
     if (mode === "ad" || mode === "play") {
       mode = "play";
       setPlaying(true);
     }
   }
 
-  async function openShop(): Promise<void> {
+  function openShop(): void {
     if (mode !== "play") return;
     mode = "shop";
     setPlaying(false);
     sim.lock = 0.4;
-    if (sim.banks > 0) await runAd("midgame");
-    if (mode !== "shop" && mode !== "ad") return;
-    mode = "shop";
     showShop();
   }
 
@@ -428,7 +431,7 @@ async function boot(): Promise<void> {
     restock(sim);
     mode = "ad";
     void (async () => {
-      await runAd("midgame");
+      await requestMidgame("bust");
       mode = "play";
       setPlaying(true);
     })();
@@ -474,7 +477,7 @@ async function boot(): Promise<void> {
       } else if (event.type === "bank") {
         onBank(event.haul, event.names);
       } else if (event.type === "shop") {
-        void openShop();
+        openShop();
       } else if (event.type === "caught") {
         onCaught();
       }

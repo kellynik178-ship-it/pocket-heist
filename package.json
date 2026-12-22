@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
-    "test": "node --experimental-strip-types --test test/sim.test.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
     "capture": "node scripts/capture.mjs"
   },
   "devDependencies": {
